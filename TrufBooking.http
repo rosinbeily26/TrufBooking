@@ -1,0 +1,6 @@
+@TrufBooking_HostAddress = http://localhost:5222
+
+GET {{TrufBooking_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
