@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TrufBooking.DTO;
 using TrufBooking.Models;
+using TrufBooking.Services;
 
 
 namespace TrufBooking.Controllers
@@ -9,15 +11,17 @@ namespace TrufBooking.Controllers
     public class AuthController : ControllerBase
     {
         // GET: api/<AuthController>
-        [HttpGet]
-        public ActionResult<User> isLogged(User user)
+        readonly public AuthService authService;
+        public AuthController(AuthService authService)
         {
-            var isUserValid = false;
-            if(user.UserName=="Rosin" && user.Password == "Rosin")
-            {
-                isUserValid = true;
-            }
-            return Ok(isUserValid);
+            this.authService = authService;
+        }
+        [HttpGet("isLogged")]
+        public AuthenticationResponse isLogged(string userName, string  pass)
+        {
+            AuthenticationResponse authRes = authService.isLogged(userName, pass);
+
+            return authRes;
         }
 
         
